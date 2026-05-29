@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <title>Document</title>
+</head>
+<body class="bg-zinc-900">
+
+    <div class = "m-5">
+        <a href="/" class=" m-10 rounded-lg text-green-500">Back To Home</a>
+    </div>
+
+
+    <div class = "p-10 text-white">
+
+        <h1 class="text-3xl tracking-tighter mb-6">edit user</h1>
+
+        <form action="/Edit" method = "post"
+
+         class="flex flex-col gap-4 max-w-xs">
+            <input type="text" placeholder="Name" name="name" value = "<%= User.name %>" class="border-2 border-zinc-800 rounded-5 outline-none px-5 py-3 bg-transparent" readonly>
+             
+            <input type="text" placeholder="New Name" name="Newname" class="border-2 border-zinc-800 rounded-5 outline-none px-5 py-3 bg-transparent">
+
+            <input type="text"  name = "email" class="border-2 border-zinc-800 rounded-5 outline-none px-5 py-3 bg-transparent" value = "<%=User.email%>" readonly>
+
+            <input type="text" placeholder="New Email" name = "Newemail" class="border-2 border-zinc-800 rounded-5 outline-none px-5 py-3 bg-transparent">
+
+            <input type="text" placeholder="img-url" name="imgurl" class="border-2 border-zinc-800 rounded-5 outline-none px-5 py-3 bg-transparent" value = "<%=User.imgurl%>" readonly>
+
+            <input type="text" placeholder="New img-url" name="Newimgurl" class="border-2 border-zinc-800 rounded-5 outline-none px-5 py-3 bg-transparent">
+            
+             <input type="submit"  class="border-2 border-zinc-800 rounded-lg ml-3 outline-none px-5 py-2 bg-blue-500 " value="edit User">
+        </form>
+    </div>
+</body>
+</html>

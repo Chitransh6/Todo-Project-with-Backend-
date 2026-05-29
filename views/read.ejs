@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+     <link rel="stylesheet" href="/stylesheets/style.css">
+    <title>Document</title>
+</head>
+
+<body class="bg-zinc-900">
+
+    <div class = "m-5">
+        <a href="/" class=" m-10 rounded-lg text-green-500">Back to Home</a>
+    </div>
+
+    <div class = "p-10 text-white">
+
+        <h1 class="text-3xl tracking-tighter mb-6">All Users</h1>
+
+        <div class="users flex gap-5 flex-wrap">
+
+            <% if(users.length > 0) { %>
+            <% users.forEach((val)=>{ %>
+
+               <div class="user w-52 bg-zinc-600 p-4 h-80 rounded-lg overflow-hidden">
+
+                <div class="bg-zinc-700 w-max-72 rounded-lg h-50 overflow-hidden">
+                    <img class = "w-full h-full rounded-lg object-cover" src="<%= val.imgurl%>" alt="img">
+                </div>
+
+                <p class="mt-2 text-2xl"><%=val.name%></p>
+
+                <p class="text-zinc-300 object-cover"><%=val.email%></p>
+
+                <div class="m-2 flex justify-between">
+                  <a href="/edit/<%= val.name%>" class="text-green-400">edit</a>
+
+                  <a href="/delete/<%= val.name %>" class="text-red-400"> delete </a>
+                </div>
+            
+             </div> 
+            
+
+          <%  }) %>
+           <%} else{ %>
+              <h1>No User</h1>
+          <% } %>
+            
+            
+
+
+           
+
+            
+            
+            
+        </div>
+       
+    </div>
+</body>
+</html>
